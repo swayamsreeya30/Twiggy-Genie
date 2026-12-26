@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fffaf4">
+    <title>Twiggy Genie | AI Food Ordering</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">🍽️</div>
+                <div>
+                    <h2>Twiggy Genie</h2>
+                    <span>AI Food Assistant</span>
+                </div>
+            </div>
+
+            <button class="new-chat-btn" id="newChatBtn">
+                + New Conversation
+            </button>
+
+            <div class="sidebar-section">
+                <p class="section-label">YOUR ACCOUNT</p>
+                <div class="profile-card">
+                    <div class="profile-avatar">👤</div>
+                    <div>
+                        <strong>Food Explorer</strong>
+                        <span id="profileCity">Your city</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <p class="section-label">QUICK SUGGESTIONS</p>
+                <button class="suggestion" data-message="Find vegetarian restaurants">
+                    🥗 Vegetarian food
+                </button>
+                <button class="suggestion" data-message="Show me spicy dishes">
+                    🌶️ Spicy food
+                </button>
+                <button class="suggestion" data-message="Find food under 300">
+                    💰 Budget meals
+                </button>
+                <button class="suggestion" data-message="Show me Jain food">
+                    🌿 Jain food
+                </button>
+            </div>
+
+            <div class="sidebar-footer">
+                <span>Powered by FastAPI + MCP</span>
+                <span class="connection-status" id="connectionStatus">
+                    ● Checking connection
+                </span>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h2>Your Personal Food Genie ✨</h2>
+                    <p>Discover food that matches your taste and preferences.</p>
+                </div>
+
+                <div class="topbar-actions">
+                    <button id="profileBtn" class="outline-btn">
+                        My Preferences
+                    </button>
+                    <button id="cartToggleBtn" class="cart-button">
+                        🛒 Cart <span id="cartCount">0</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Welcome Section -->
+            <section class="welcome-section" id="welcomeSection">
+                <div class="welcome-text">
+                    <span class="welcome-tag">YOUR AI FOOD COMPANION</span>
+                    <h1>What are you<br>craving today?</h1>
+                    <p>
+                        Tell me what you love. I'll find restaurants and
+                        dishes that fit your diet, allergies and budget.
+                    </p>
+                </div>
+                <div class="welcome-emoji">🍜</div>
+            </section>
+
+            <!-- Chat Area -->
+            <section class="chat-section">
+                <div class="chat-heading">
+                    <h3>Chat with your Genie</h3>
+                    <span>Ask naturally. I'll help you find food.</span>
+                </div>
+
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message assistant-message">
+                        <div class="message-avatar">✨</div>
+                        <div class="message-content">
+                            <strong>Twiggy Genie</strong>
+                            <p>
+                                Hello! 👋 Welcome to Twiggy Genie.
+                                Tell me what you'd like to eat, and I'll
+                                help you discover suitable dishes!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-input-area">
+                    <input
+                        type="text"
+                        id="messageInput"
+                        placeholder="Example: Find spicy vegetarian food under 300..."
+                        autocomplete="off"
+                    >
+                    <button id="sendBtn">Send ➤</button>
+                </div>
+
+                <p class="input-hint">
+                    Your dietary preferences and allergies matter.
+                    I'll check them before recommending dishes.
+                </p>
+            </section>
+
+            <!-- Restaurant and Dish Results -->
+            <section class="results-section">
+                <div class="results-heading">
+                    <div>
+                        <h3>Discover Food</h3>
+                        <p id="resultsSubtitle">Your recommendations will appear here.</p>
+                    </div>
+                    <button id="refreshBtn" class="outline-btn">
+                        ↻ Refresh
+                    </button>
+                </div>
+
+                <div class="restaurant-grid" id="restaurantGrid">
+                    <div class="empty-state">
+                        <div>🍱</div>
+                        <h3>Ready to discover?</h3>
+                        <p>Start a conversation to explore restaurants and dishes.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Cart Panel -->
+        <aside class="cart-panel" id="cartPanel">
+            <div class="cart-header">
+                <div>
+                    <h2>🛒 Your Cart</h2>
+                    <p>Review your selected dishes</p>
+                </div>
+                <button id="closeCartBtn" class="close-btn">✕</button>
+            </div>
+
+            <div class="cart-items" id="cartItems">
+                <div class="empty-cart">
+                    <div>🛍️</div>
+                    <h3>Your cart is empty</h3>
+                    <p>Explore dishes and add your favourites.</p>
+                </div>
+            </div>
+
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>Total</span>
+                    <strong id="cartTotal">₹0.00</strong>
+                </div>
+
+                <p class="cart-note">
+                    Orders require review and confirmation before placement.
+                </p>
+
+                <button id="previewOrderBtn" class="checkout-btn" disabled>
+                    Preview Order
+                </button>
+            </div>
+        </aside>
+
+        <!-- Preferences Modal -->
+        <div class="modal-overlay" id="profileModal">
+            <div class="modal">
+                <div class="modal-header">
+                    <h2>My Food Preferences</h2>
+                    <button id="closeProfileBtn" class="close-btn">✕</button>
+                </div>
+
+                <form id="profileForm">
+                    <label for="cityInput">City</label>
+                    <select id="cityInput" required>
+                        <option value="">Select your city</option>
+                        <option value="Bengaluru">Bengaluru</option>
+                        <option value="Chennai">Chennai</option>
+                        <option value="Delhi">Delhi</option>
+                        <option value="Hyderabad">Hyderabad</option>
+                        <option value="Mumbai">Mumbai</option>
+                        <option value="Pune">Pune</option>
+                    </select>
+
+                    <label for="dietInput">Dietary Preference</label>
+                    <select id="dietInput" required>
+                        <option value="veg">Vegetarian</option>
+                        <option value="jain">Jain</option>
+                        <option value="eggetarian">Eggetarian</option>
+                        <option value="nonveg">Non-Vegetarian</option>
+                    </select>
+
+                    <label for="allergensInput">Allergens (comma separated)</label>
+                    <input
+                        type="text"
+                        id="allergensInput"
+                        placeholder="Example: peanuts, dairy"
+                    >
+
+                    <label for="budgetInput">Maximum Budget (₹)</label>
+                    <input
+                        type="number"
+                        id="budgetInput"
+                        min="1"
+                        value="500"
+                        required
+                    >
+
+                    <button type="submit" class="checkout-btn">
+                        Save Preferences
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="toast" id="toast"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
