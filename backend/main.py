@@ -15,12 +15,13 @@ app = FastAPI(
     version="1.0.0"
 )
 
-# CORS configuration for local frontend development
+# CORS configuration for local and deployed frontend
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://127.0.0.1:5500",
         "http://localhost:5500",
+        "https://twiggy-genie-frontend-nd5t.onrender.com",
     ],
     allow_credentials=False,
     allow_methods=["*"],
